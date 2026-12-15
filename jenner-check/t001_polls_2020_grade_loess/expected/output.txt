@@ -1,0 +1,294 @@
+                                                   The Jenner System              04:30 Tuesday, December 15, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              answer    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Biden           36       50.00            36        50.00
+                              Trump           36       50.00            72       100.00
+                                                   The Jenner System              04:30 Tuesday, December 15, 2026     2
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : porp_biden
+
+                                     N
+           state                   Obs     N            Mean         Std Dev         Minimum         Maximum
+           -------------------------------------------------------------------------------------------------
+           Florida                  12    12      49.4966667       1.2204867      47.0000000      51.2000000
+
+           Pennsylvania             12    12      51.2141667       1.5342541      48.5000000      53.0000000
+
+           Wisconsin                12    12      51.0500000       2.7819222      47.0000000      55.0000000
+           -------------------------------------------------------------------------------------------------
+
+------------------------------- state=Florida --------------------------------
+----------------------------- state=Pennsylvania -----------------------------
+------------------------------ state=Wisconsin -------------------------------
+                                                 all states loess 2020            04:30 Tuesday, December 15, 2026     3
+
+
+--------------------------------------------------- state=Florida ----------------------------------------------------
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                            WORK.BIDEN
+                                     Dependent Variable                  porp_biden
+                                     Covariance Structure       Variance Components
+                                     Subject Effect                     pollster_id
+                                     Estimation Method                         REML
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                   
+
+                              Class          Levels  Values                               
+                              -----------  --------  -------------------------------------
+                              new_grade           1  B/C                                  
+                              pollster_id         8  165 568 1027 1193 1218 1347 1365 1528
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     2
+                                           Columns in Z per Subject         1
+                                           Subjects                         3
+                                           Max Obs per Subject              4
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            12
+                                       Number of Observations Used             7
+                                       Number of Observations Not Used         5
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1      16.09573407            
+                                          1            2      15.30274105  0.03674171
+                                          2            1      15.20760988  0.00679249
+                                          3            1      15.19167910  0.00031569
+                                          4            1      15.19100032  0.00000082
+                                          5            1      15.19099860  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates 
+
+                                            Cov Parm   Subject      Estimate
+                                            ---------  -----------  --------
+                                            Intercept  pollster_id    0.5829
+                                            Residual                  0.3255
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         15.2
+                                           AIC (Smaller is Better)       19.2
+                                           AICC (Smaller is Better)      23.2
+                                           BIC (Smaller is Better)       17.4
+
+                                   Estimated V Correlation Matrix for pollster_id 568
+
+                                        Row      Col1
+                                   --------  --------
+                                          1  1.000000
+
+                                               Solution for Fixed Effects                         
+
+                      Effect     new_grade  Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  ---------  --------  --------------  --------  --------  --------
+                      Intercept              49.1770          0.5033         2     97.71    0.0001
+                      new_grade  B/C               0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   new_grade         0         4         .         .
+
+                                                 all states loess 2020            04:30 Tuesday, December 15, 2026     4
+
+------------------------------------------------- state=Pennsylvania -------------------------------------------------
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                            WORK.BIDEN
+                                     Dependent Variable                  porp_biden
+                                     Covariance Structure       Variance Components
+                                     Subject Effect                     pollster_id
+                                     Estimation Method                         REML
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                    
+
+                            Class          Levels  Values                                  
+                            -----------  --------  ----------------------------------------
+                            new_grade           1  B/C                                     
+                            pollster_id         9  165 204 393 399 1193 1365 1447 1528 1554
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     2
+                                           Columns in Z per Subject         1
+                                           Subjects                         4
+                                           Max Obs per Subject              4
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            12
+                                       Number of Observations Used             7
+                                       Number of Observations Not Used         5
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1      21.30328001            
+                                          1            2      19.03538841  0.00686095
+                                          2            1      19.00410788  0.00043028
+                                          3            1      19.00231671  0.00000206
+                                          4            1      19.00230846  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates 
+
+                                            Cov Parm   Subject      Estimate
+                                            ---------  -----------  --------
+                                            Intercept  pollster_id    1.0067
+                                            Residual                  0.5347
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         19.0
+                                           AIC (Smaller is Better)       23.0
+                                           AICC (Smaller is Better)      27.0
+                                           BIC (Smaller is Better)       21.8
+
+                                   Estimated V Correlation Matrix for pollster_id 393
+
+                                        Row      Col1
+                                   --------  --------
+                                          1  1.000000
+
+                                               Solution for Fixed Effects                         
+
+                      Effect     new_grade  Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  ---------  --------  --------------  --------  --------  --------
+                      Intercept              50.9341          0.5951         3     85.58    <.0001
+                      new_grade  B/C               0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   new_grade         0         3         .         .
+
+                                                 all states loess 2020            04:30 Tuesday, December 15, 2026     5
+
+-------------------------------------------------- state=Wisconsin ---------------------------------------------------
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                            WORK.BIDEN
+                                     Dependent Variable                  porp_biden
+                                     Covariance Structure       Variance Components
+                                     Subject Effect                     pollster_id
+                                     Estimation Method                         REML
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information         
+
+                                       Class          Levels  Values            
+                                       -----------  --------  ------------------
+                                       new_grade           1  B/C               
+                                       pollster_id         4  744 1189 1193 1528
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                     2
+                                           Columns in Z per Subject         1
+                                           Subjects                         2
+                                           Max Obs per Subject              4
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            12
+                                       Number of Observations Used             5
+                                       Number of Observations Not Used         7
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1      21.52121083            
+                                          1            1      16.14193142  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates 
+
+                                            Cov Parm   Subject      Estimate
+                                            ---------  -----------  --------
+                                            Intercept  pollster_id   18.9583
+                                            Residual                  0.9167
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood         16.1
+                                           AIC (Smaller is Better)       20.1
+                                           AICC (Smaller is Better)      32.1
+                                           BIC (Smaller is Better)       17.5
+
+                                   Estimated V Correlation Matrix for pollster_id 744
+
+                                        Row      Col1
+                                   --------  --------
+                                          1  1.000000
+
+                                               Solution for Fixed Effects                         
+
+                      Effect     new_grade  Estimate  Standard Error        DF   t Value  Pr > |t|
+                      ---------  ---------  --------  --------------  --------  --------  --------
+                      Intercept              51.1800          3.1245         1     16.38    0.0388
+                      new_grade  B/C               0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                   Effect       Num DF    Den DF   F Value    Pr > F
+                                   ---------  --------  --------  --------  --------
+                                   new_grade         0         3         .         .
+------------------------------- state=Florida --------------------------------
+----------------------------- state=Pennsylvania -----------------------------
+------------------------------ state=Wisconsin -------------------------------
+------------------------------- state=Florida --------------------------------
+----------------------------- state=Pennsylvania -----------------------------
+------------------------------ state=Wisconsin -------------------------------
+                                                 all states loess 2020            04:30 Tuesday, December 15, 2026     6
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : porp_trump
+
+                                     N
+           state                   Obs     N            Mean         Std Dev         Minimum         Maximum
+           -------------------------------------------------------------------------------------------------
+           Florida                   7     7      46.7142857       1.9760470      43.0000000      49.0000000
+
+           Pennsylvania              7     7      45.4285714       0.9811631      44.0000000      47.0000000
+
+           Wisconsin                 5     5      42.8000000       0.8366600      42.0000000      44.0000000
+           -------------------------------------------------------------------------------------------------
+

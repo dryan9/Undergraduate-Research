@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T04:30:44.307126Z",
+  "_captured_run_id": "r_a3d0a3e0713f452a8ab59f43464ccd12",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.POLLS2020 has 72 observations and 14 variables.",
+    "NOTE: The data set WORK.BOTH has 15 observations and 16 variables.",
+    "NOTE: The data set WORK.BIDEN has 36 observations and 16 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,436 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* The original reads president_polls_2020_generalElection.csv with PROC IMPORT.
+5             This bundle supplies a small sample of those rows inline, with the same column names. */
+6          data polls2020;
+7          infile datalines;
+8          length state $20 pollster $30 fte_grade $4 answer $8 population $4 population_full $4 methodology $30 office_type $20;
+9          input state $ question_id poll_id pollster_id pollster $ fte_grade $ population $ population_full $ methodology $ office_type $ end_date :mmddyy8. election_date :mmddyy8. answer $ pct;
+10         format end_date election_date date9.;
+11         datalines;
+84         ;
+85         run;
+
+NOTE: The data set WORK.POLLS2020 has 72 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         data polls2020;
+88         set polls2020;
+89         if answer = 'Biden' then porp_biden = pct;
+90         if answer = 'Trump' then porp_trump = pct;
+91         run;
+
+NOTE: There were 72 observations read from the data set WORK.POLLS2020.
+NOTE: The data set WORK.POLLS2020 has 72 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93         proc freq data = polls2020;
+94         tables answer;
+95         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97
+98         data biden;
+99         set polls2020;
+100        where answer in('Biden');
+101        *if cmiss(state) > 0 then delete;
+102        run;
+
+NOTE: There were 36 observations read from the data set WORK.POLLS2020.
+      WHERE answer in ('Biden');
+NOTE: The data set WORK.BIDEN has 36 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+103
+104        data biden;
+105        set biden;
+106        diff_time = election_date - end_date;
+107        run;
+
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108
+109        proc means data = biden;
+110        class state;
+111        var porp_biden;
+112        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        data biden;
+115        set biden;
+116        rename fte_grade = grade;
+117        run;
+
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+118
+119        proc sort data = biden;
+120        by grade;
+121        run;
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+122
+123        data biden;
+124        set biden;
+125        if cmiss(grade) > 0 then delete;
+126        run;
+
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+127
+128        data biden;
+129        set biden;
+130        if (grade = 'A+' | grade = 'A' | grade = 'A-' | grade = 'A/' | grade = 'B+') then new_grade = 'A/B';
+131        if(grade = 'B' | grade = 'B-' | grade = 'B/' | grade = 'C+' | grade = 'C' | grade = 'C-' | grade = 'C/' | grade = 'D-') then new_grade = 'B/C';
+132        run;
+
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133
+134        proc sort data = biden;
+135        by state;
+136        run;
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137
+138
+139        ods pdf file = 'statePlots20_biden.pdf';
+140        proc sgplot data = biden ;
+141        where new_grade in("A/B","B/C");
+142        scatter x = diff_time y = porp_biden/group = new_grade;
+143        *band x = diff_time upper = upper_two_week lower = lower_two_week / transparency = 0.5;
+144        *lineparm x= state_p y = state_p slope = 0;
+145        xaxis reverse;
+146        title 'all states loess 2020';
+147        loess x = diff_time y = porp_biden/ nomarkers group = new_grade;
+148        by state;
+149        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.33 seconds
+      
+
+150        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_a3d0a3e0713f452a8ab59f43464ccd12/statePlots20_biden.pdf.
+151
+152
+153        proc sort data = biden;
+154        by state;
+155        run;
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156
+157
+158        proc mixed data = biden;
+159        class new_grade pollster_id;
+160        model porp_biden = new_grade / solution;
+161        random int / subject = pollster_id vcorr;
+162        by state;
+163        run;
+NOTE: Convergence criteria met.
+NOTE: Convergence criteria met.
+NOTE: Convergence criteria met.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+164
+165        proc sort data = biden;
+166        by state;
+167        run;
+NOTE: There were 36 observations read from the data set WORK.BIDEN.
+NOTE: The data set WORK.BIDEN has 36 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+168
+169
+170        ods pdf file = 'spaghetti20_biden.pdf';
+171        proc sgplot data = biden ;
+172        where new_grade in("A/B","B/C") /*& diff_time <101*/;
+173        series x = diff_time y = porp_biden/group = pollster groupLC = new_grade markers groupLP = new_grade groupMC = pollster groupMS = new_grade;
+174        *band x = diff_time upper = upper_two_week lower = lower_two_week / transparency = 0.5;
+175        *lineparm x= state_p y = state_p slope = 0;
+176        xaxis reverse;
+177        title 'spaghetti plot 2020';
+178        *loess x = diff_time y = porp_trump/ nomarkers group = new_grade;
+179        by state;
+180        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.32 seconds
+      
+
+181        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_a3d0a3e0713f452a8ab59f43464ccd12/spaghetti20_biden.pdf.
+182
+183
+184        data trump;
+185        set polls2020;
+186        where answer in('Trump');
+187        run;
+
+NOTE: There were 36 observations read from the data set WORK.POLLS2020.
+      WHERE answer in ('Trump');
+NOTE: The data set WORK.TRUMP has 36 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+188
+189        data trump;
+190        set trump;
+191        diff_time = election_date - end_date;
+192        run;
+
+NOTE: There were 36 observations read from the data set WORK.TRUMP.
+NOTE: The data set WORK.TRUMP has 36 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+193
+194        data trump;
+195        set trump;
+196        rename fte_grade = grade;
+197        run;
+
+NOTE: There were 36 observations read from the data set WORK.TRUMP.
+NOTE: The data set WORK.TRUMP has 36 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+198
+199
+200        data trump;
+201        set trump;
+202        if (grade = 'A+' | grade = 'A' | grade = 'A-' | grade = 'A/' | grade = 'B+') then new_grade = 'A/B';
+203        if(grade = 'B' | grade = 'B-' | grade = 'B/' | grade = 'C+' | grade = 'C' | grade = 'C-' | grade = 'C/' | grade = 'D-') then new_grade = 'B/C';
+204        run;
+
+NOTE: There were 36 observations read from the data set WORK.TRUMP.
+NOTE: The data set WORK.TRUMP has 36 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+205
+206        data trump1;
+207        set trump;
+208        run;
+
+NOTE: There were 36 observations read from the data set WORK.TRUMP.
+NOTE: The data set WORK.TRUMP1 has 36 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+209
+210        data trump1;
+211        set trump1;
+212        where new_grade in('A/B') | new_grade in('B/C');
+213        run;
+
+NOTE: There were 19 observations read from the data set WORK.TRUMP1.
+      WHERE new_grade in ('A/B') or new_grade in ('B/C');
+NOTE: The data set WORK.TRUMP1 has 19 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+214
+215        proc sort data = trump1;
+216        by state;
+217        run;
+NOTE: There were 19 observations read from the data set WORK.TRUMP1.
+NOTE: The data set WORK.TRUMP1 has 19 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+218
+219        data trump1;
+220        set trump1;
+221        diff_time = election_date - end_date;
+222        run;
+
+NOTE: There were 19 observations read from the data set WORK.TRUMP1.
+NOTE: The data set WORK.TRUMP1 has 19 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+223
+224
+225        ods pdf file = 'statePlots20_trump.pdf';
+226        proc sgplot data = trump1 ;
+227        scatter x = diff_time y = porp_trump/group = new_grade;
+228        *lineparm x= state_p y = state_p slope = 0;
+229        xaxis reverse;
+230        title 'all states loess 2020';
+231        loess x = diff_time y = porp_trump/ nomarkers group = new_grade;
+232        by state;
+233        run;
+NOTE: Listing image output written to ./ods_output/sgplot6.svg.
+NOTE: Listing image output written to ./ods_output/sgplot7.svg.
+NOTE: Listing image output written to ./ods_output/sgplot8.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.27 seconds
+      
+
+234        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_a3d0a3e0713f452a8ab59f43464ccd12/statePlots20_trump.pdf.
+235
+236        proc means data = trump1;
+237        class state;
+238        var porp_trump;
+239        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+240
+241        proc sort data = trump1;
+242        by state pollster_id diff_time;
+243        run;
+NOTE: There were 19 observations read from the data set WORK.TRUMP1.
+NOTE: The data set WORK.TRUMP1 has 19 observations and 18 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244
+245        data polls2;
+246        length fte_grade $4;
+247        set polls2020;
+248
+249        daysbefore = election_date - end_date;
+250          if daysbefore <= 100 and state ne " " and population="lv";  *keep only those within 100 days, in a state, with likely voters;
+251        run;
+
+NOTE: There were 72 observations read from the data set WORK.POLLS2020.
+NOTE: The data set WORK.POLLS2 has 30 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+252
+253        proc sort data=polls2;
+254          by state poll_id question_id; *pollster daysbefore;
+255        run;
+NOTE: There were 30 observations read from the data set WORK.POLLS2.
+NOTE: The data set WORK.POLLS2 has 30 observations and 17 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+256
+257        data both;
+258          merge polls2(where=(answer="Biden") rename=(pct=Bidenpct))
+259                polls2(where=(answer="Trump") rename=(pct=Trumppct));   *merge the Biden and Trump results onto one record, but note must rename the variable PCT;
+260          by state poll_id question_id; *pollster daysbefore;
+261          if fte_grade in ("A+", "A", "A-", "A/", "B+") then newgrade="A/B";
+262          else if fte_grade in ("B/", "B", "B-", "C+") then newgrade="B/C";
+263          else if fte_grade in ("C/", "C", "C-", "D-") then newgrade="C/D";   * New grade group, to include SurveyMonkey mostly;
+264
+265
+266          pBiden = Bidenpct/(Bidenpct + Trumppct);
+267          pTrump = Trumppct / (Bidenpct + Trumppct);
+268
+269          keep state pollster daysbefore Bidenpct Trumppct fte_grade population--office_type end_date election_date
+270               newgrade pbiden ptrump question_id;
+271        run;
+
+NOTE: There were 15 observations read from the data set WORK.POLLS2.
+      WHERE answer='Biden';
+NOTE: There were 15 observations read from the data set WORK.POLLS2.
+      WHERE answer='Trump';
+NOTE: The data set WORK.BOTH has 15 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+272
