@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_polls_2020_grade_loess",
+  "source_file": "polls_20.sas",
+  "source_blob_sha": "e403ba56f2b46151c6c4e54a159da68188a0019d",
+  "source_commit": "bfef98444c2a3614fa2859bd2106a576324f6cac",
+  "notes": "2020 state polls: Biden/Trump poll grade grouping, PROC MEANS by state, PROC MIXED with pollster random intercept, SGPLOT loess/series by state, Biden/Trump merge. PROC IMPORT of the CSV replaced by a 72-row inline sample of the repo's CSV; Windows ODS PDF paths made relative."
+}
